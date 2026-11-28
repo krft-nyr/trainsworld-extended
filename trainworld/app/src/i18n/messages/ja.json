@@ -2352,6 +2352,8 @@
   "today.travelDay": "今日は連休の移動日",
   "today.weekend": "今日は週末",
   "toolBar.advanced": "詳細設定",
+  "toolBar.besideSpacing": "横付けする線路の間隔",
+  "toolBar.besideSpacingTip": "線路の横に沿わせるときの、元の線路と新しい線路の中心線どうしの距離",
   "toolBar.bothTracksStation": "双方向の駅",
   "toolBar.cost": "費用{mult}",
   "toolBar.doubleTrack": "複線",

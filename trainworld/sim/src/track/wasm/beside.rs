@@ -49,13 +49,13 @@ impl TrackApi {
             (pa, pb) = (place(&f, a.0, a.1), place(&f, b.0, b.1));
         }
         let k = kk(scaled, a.1);
-        let gap = BESIDE_SPACING * k;
+        let gap = self.route_beside_spacing * k;
         let da = pa.1.abs();
         let on_line = (da - gap).abs() <= gap / 2.0 || !a.2 && da <= gap * 3.0;
         let sign = |o: f64| if o >= 0.0 { 1.0 } else { -1.0 };
         let side = if da > gap / 2.0 && (a.2 || !on_line) { sign(pa.1) } else { sign(pb.1) };
         // `express_verts` takes the spacing as a multiple of the quad's
-        let scale = side * BESIDE_SPACING / QUAD_SPACING;
+        let scale = side * self.route_beside_spacing / QUAD_SPACING;
         let level = ends[9] as i8;
         // the line from chainage `from` to the end, and its own ends
         let line = |from: f64| -> Option<(Vec<Pi>, (f64, f64), (f64, f64))> {

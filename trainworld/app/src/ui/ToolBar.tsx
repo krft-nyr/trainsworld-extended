@@ -13,7 +13,7 @@ import { buildMode } from "../game/buildMode";
 import { linesByNum, world } from "../game/world";
 import { CAR_M, stepPlatform } from "../game/boarding";
 import { carsText } from "./inspector/schedule";
-import { autoRamp, buildAdvanced, buildLevel, buildPlatform, buildTramPlatform, clampDesign, DESIGN_SPEEDS, designSpeed, flyoverSpeed, keepPlacing, lineDraft, quadTrack, setDoubleTrack, setQuadTrack, setSingleTrack, setTrackType, singleTrack, shade, besideOn, snapBeside, snapReal, snapRealTram, snapRoads, snapStreets, stationOnTram, stationOneTrack, TRAM_PLATFORM, tool, trackType, type TrackType } from "../game/ui";
+import { autoRamp, buildAdvanced, buildLevel, besideSpacing, clampBesideSpacing, buildPlatform, buildTramPlatform, clampDesign, DESIGN_SPEEDS, designSpeed, flyoverSpeed, keepPlacing, lineDraft, quadTrack, setDoubleTrack, setQuadTrack, setSingleTrack, setTrackType, singleTrack, shade, besideOn, snapBeside, snapReal, snapRealTram, snapRoads, snapStreets, stationOnTram, stationOneTrack, TRAM_PLATFORM, tool, trackType, type TrackType } from "../game/ui";
 import { costBackground } from "../map/trackTagRows";
 import { levelTip, multText, trackMult, unitPrice, upkeepAt } from "./trackPrice";
 import { Icon, LevelButtons, Segmented, Stepper, TrackCountButtons } from "./widgets";
@@ -74,6 +74,12 @@ function AdvancedSettings() {
         <span data-tip={t("toolBar.flyoverSpeedTip")}>{t("toolBar.flyoverSpeed")}</span>
         <SpeedStepper sig={flyoverSpeed} label={t("toolBar.flyoverSpeedLabel")} />
       </span>
+      {besideOn.value && <span class="tb-speed">
+        <span data-tip={t("toolBar.besideSpacingTip")}>{t("toolBar.besideSpacing")}</span>
+        <Stepper value={`${besideSpacing.value} m`} wide label={t("toolBar.besideSpacing")}
+          onStep={(s) => { besideSpacing.value = clampBesideSpacing(besideSpacing.peek() + s); }}
+          type={{ text: String(besideSpacing.value), set: (n) => { besideSpacing.value = clampBesideSpacing(n); } }} />
+      </span>}
     </>
   );
 }

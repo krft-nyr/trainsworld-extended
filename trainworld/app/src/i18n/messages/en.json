@@ -2232,6 +2232,8 @@
   "today.holiday": "{named, select, true {Today is a holiday ({name})} other {Today is a holiday}}",
   "today.travelDay": "Today is a holiday travel day",
   "toolBar.advanced": "Advanced",
+  "toolBar.besideSpacing": "Track spacing",
+  "toolBar.besideSpacingTip": "Centre-to-centre distance between existing track and new track drawn beside it",  
   "toolBar.cost": "{mult} cost",
   "toolBar.flyoverSpeed": "Flyover target max speed",
   "toolBar.flyoverSpeedLabel": "flyover target max speed",
